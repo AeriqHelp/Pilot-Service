@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PILOT SERVICE - Premium Blox Fruits Boosting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #060813;
+            --bg-surface: #0e1122;
+            --bg-card: #141932;
+            --accent-primary: #ff3366;
+            --accent-glow: rgba(255, 51, 102, 0.3);
+            --accent-cyan: #00f0ff;
+            --accent-cyan-glow: rgba(0, 240, 255, 0.2);
+            --text-main: #f1f5f9;
+            --text-muted: #64748b;
+            --text-gold: #f59e0b;
+            --radius-xl: 30px;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 51, 102, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.05) 0%, transparent 40%);
+        }
+
+        /* Top Notification Bar */
+        .top-banner {
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan));
+            color: #000;
+            text-align: center;
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.2);
+        }
+
+        .top-banner a {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        /* Hero Header Section */
+        header {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 60px 30px 20px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 70%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 30px var(--accent-glow));
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Search Controls Bar */
+        .search-container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto 40px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 24px 20px 65px;
+            background-color: var(--bg-surface);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-xl);
+            color: #fff;
+            font-size: 1.1rem;
+            outline: none;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px var(--accent-cyan-glow);
+            background-color: var(--bg-card);
+        }
+
+        .search-input:focus + i {
+            color: var(--accent-cyan);
+        }
+
+        /* Layout Architecture Wrapper */
+        .workspace-grid {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 30px 80px 30px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+            flex-grow: 1;
+        }
+
+        /* Sidebar Navigation Menu */
+        .sidebar-menu {
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 30px 20px;
+            height: fit-content;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 40px;
+        }
+
+        .sidebar-heading {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            padding-left: 15px;
+        }
+
+        .nav-tabs {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-tab-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-tab-btn div {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-tab-btn div i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-tab-btn .chevron {
+            font-size: 0.8rem;
+            opacity: 0.5;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-tab-btn:hover {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.02);
+            transform: translateX(5px);
+        }
+
+        .nav-tab-btn.active {
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #ff577f 100%);
+            box-shadow: 0 10px 25px var(--accent-glow);
+        }
+
+        .nav-tab-btn.active .chevron {
+            transform: rotate(90deg);
+            opacity: 1;
+        }
+
+        /* Service Cards Content Sheets */
+        .content-container {
+            position: relative;
+        }
+
+        .service-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .service-panel.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cards-grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Modern Custom Border Radius Card System */
+        .service-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-md) var(--radius-xl) var(--radius-md) var(--radius-md);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(0, 240, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.08);
+        }
+
+        .card-header-info {
+            margin-bottom: 25px;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--accent-cyan);
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .card-action-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-price-label {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #2ed573;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .card-price-label span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Cyberpunk Styled Action Buttons */
+        .btn-view-info {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-view-info:hover {
+            background-color: var(--accent-cyan);
+            color: #000;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px var(--accent-cyan-glow);
+        }
+
+        /* Warning & Rule Restrictions Displays */
+        .restriction-banner {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.03) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #f87171;
+        }
+
+        .restriction-banner i {
+            font-size: 2rem;
+        }
+
+        .restriction-banner h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        /* Global Structural Search Error States */
+        .search-empty-state {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .search-empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: rgba(255,255,255,0.05);
+        }
+
+        /* Detail Modal Windows Overlay System */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(4, 5, 11, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .info-modal-wrapper {
+            background-color: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 550px;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+        }
+
+        .modal-overlay.active .info-modal-wrapper {
+            transform: scale(1);
+        }
+
+        .btn-close-modal {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-close-modal:hover {
+            color: var(--accent-primary);
+        }
+
+        .modal-header h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .modal-body {
+            margin-top: 20px;
+        }
+
+        .modal-field {
+            margin-bottom: 20px;
+        }
+
+        .modal-field label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .modal-field p {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .modal-field .highlight-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2ed573;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .modal-cta-box {
+            background-color: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin-top: 30px;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-cta-box p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .discord-btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #5865F2;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            transition: var(--transition-smooth);
+        }
+
+        .discord-btn-link:hover {
+            background-color: #454fbf;
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
+        }
+
+        /* Floating Responsive Nav System Elements */
+        .mobile-nav-trigger {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #ff577f 100%);
+            color: #fff;
+            border: none;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px var(--accent-glow);
+            z-index: 1500;
+            cursor: pointer;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .mobile-nav-trigger:active {
+            transform: scale(0.9);
+        }
+
+        .mobile-overlay-blur {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(4, 5, 11, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1400;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        /* Viewport Adaptive Media Breakpoints */
+        @media (max-width: 1024px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 320px;
+                height: 100vh;
+                border-radius: 0;
+                z-index: 1450;
+                transition: var(--transition-smooth);
+                box-shadow: 25px 0 50px rgba(0,0,0,0.5);
+                background-color: var(--bg-deep);
+            }
+
+            .sidebar-menu.open {
+                left: 0;
+            }
+
+            .mobile-nav-trigger {
+                display: flex;
+            }
+
+            .mobile-overlay-blur.show {
+                display: block;
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2.8rem;
+            }
+            .cards-grid-layout {
+                grid-template-columns: 1fr;
+            }
+            .info-modal-wrapper {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <span><i class="fa-brands fa-discord"></i> Order Directly via Discord Direct Message: <strong>@_.elyx</strong></span>
+    </div>
+
+    <header>
+        <h1>PILOT SERVICE</h1>
+        <p>Ultra-reliable progression assets, safe farming loops, and legendary item unlock packages optimized for Blox Fruits players.</p>
+    </header>
+
+    <div class="search-container">
+        <div class="search-wrapper">
+            <input type="text" id="searchFilter" class="search-input" placeholder="Search levels, swords, rules, or styles...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+    </div>
+
+    <div class="workspace-grid">
+        
+        <aside class="sidebar-menu" id="navigationDeck">
+            <div class="sidebar-heading">Service Tabs</div>
+            <ul class="nav-tabs">
+                <li><button class="nav-tab-btn active" data-panel="levels-tab"><div><i class="fa-solid fa-angles-up"></i>Levels</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+                <li><button class="nav-tab-btn" data-panel="money-tab"><div><i class="fa-solid fa-coins"></i>Money</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+                <li><button class="nav-tab-btn" data-panel="fragments-tab"><div><i class="fa-solid fa-gem"></i>Fragments</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+                <li><button class="nav-tab-btn" data-panel="items-tab"><div><i class="fa-solid fa-box-open"></i>Items & Fish</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+                <li><button class="nav-tab-btn" data-panel="swords-tab"><div><i class="fa-solid fa-gavel"></i>Swords</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+                <li><button class="nav-tab-btn" data-panel="guns-tab"><div><i class="fa-solid fa-gun"></i>Guns</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+                <li><button class="nav-tab-btn" data-panel="fighting-tab"><div><i class="fa-solid fa-hand-fist"></i>Fighting Styles</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+                <li><button class="nav-tab-btn" data-panel="race-tab"><div><i class="fa-solid fa-dna"></i>Races & Trials</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+                <li><button class="nav-tab-btn" data-panel="sea-tab"><div><i class="fa-solid fa-water"></i>Sea Events</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+                <li><button class="nav-tab-btn" data-panel="mastery-tab"><div><i class="fa-solid fa-fire"></i>Mastery</div><i class="fa-solid fa-chevron-right chevron"></i></button></li>
+            </ul>
+        </aside>
+
+        <main class="content-container">
+
+            <div class="search-empty-state" id="emptySearchNotice">
+                <i class="fa-solid fa-skull-crossbones"></i>
+                <h3>No Boosting Profiles Found</h3>
+                <p style="margin-top: 8px;">Modify your search text to track down pricing matrices.</p>
+            </div>
+
+            <section class="service-panel active" id="levels-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="levels level progression 1-700 starter sea 1">
+                        <div class="card-header-info">
+                            <span class="card-tag">Sea 1 Path</span>
+                            <div class="card-title">Level 1 - 700</div>
+                            <div class="card-desc">Efficient introductory leveling sequence built to unlock entry into the Second Sea.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱30</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Level 1 - 700 Progression', '₱30', 'Complete leveling service covering the full First Sea milestone timeline. Accounts will be optimized with standard baseline stats distributed safely according to optimal progression requirements.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="levels level progression 700-1500 mid sea 2">
+                        <div class="card-header-info">
+                            <span class="card-tag">Sea 2 Path</span>
+                            <div class="card-title">Level 700 - 1500</div>
+                            <div class="card-desc">Accelerated level building handling the grueling mid-game grind loops of the Second Sea.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱35</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Level 700 - 1500 Progression', '₱35', 'Second Sea leveling package. Designed to power through factory raids, key quest tracks, and bring your account safely to the gates of the Third Sea.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="levels level progression 1500-2800 end sea 3 max">
+                        <div class="card-header-info">
+                            <span class="card-tag">Sea 3 Path</span>
+                            <div class="card-title">Level 1500 - 2800</div>
+                            <div class="card-desc">Top tier level grinding targeted to hit the ultimate maximum operational capability.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱40</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Level 1500 - 2800 Progression', '₱40', 'Third Sea final milestone package. Maxes out your level constraints to provide optimal stat flexibility for high-end PVP bounty hunting and raids.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="levels level progression 1-2800 fresh fresh-to-max premium">
+                        <div class="card-header-info">
+                            <span class="card-tag">Complete Account Run</span>
+                            <div class="card-title">Level 1 - 2800</div>
+                            <div class="card-desc">Full spectrum level-maxing run driving an account from baseline creation to absolute max level.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱70</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Level 1 - 2800 Master Pack', '₱70', 'The ultimate fresh-to-max package. Complete game progression automated flawlessly across all 3 seas to hand over a clean, powerful, end-game ready account layout.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-panel" id="money-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="money cash beli 10m 10 million">
+                        <div class="card-header-info">
+                            <span class="card-tag">Beli Farm</span>
+                            <div class="card-title">10,000,000 Beli</div>
+                            <div class="card-desc">Quick capital funding injection for essential item procurement.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱10</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('10 Million Beli Block', '₱10', 'Standard currency injection via high-efficiency NPC routing and boss farming methods.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="money cash beli 20m 20 million">
+                        <div class="card-header-info">
+                            <span class="card-tag">Beli Farm</span>
+                            <div class="card-title">20,000,000 Beli</div>
+                            <div class="card-desc">Substantial balance adjustment to acquire expensive fruits or gear blueprints.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱20</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('20 Million Beli Block', '₱20', 'Mid-tier wallet expansion service securing easy transaction freedom across active vendor points.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="money cash beli 40m 40 million">
+                        <div class="card-header-info">
+                            <span class="card-tag">Beli Farm</span>
+                            <div class="card-title">40,000,000 Beli</div>
+                            <div class="card-desc">High volume economy collection establishing extreme purchasing security.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱50</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('40 Million Beli Block', '₱50', 'Large scale wealth compilation setup providing deep resource stability.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="money cash beli 50m 50 million">
+                        <div class="card-header-info">
+                            <span class="card-tag">Beli Farm</span>
+                            <div class="card-title">50,000,000 Beli</div>
+                            <div class="card-desc">Premium currency milestone covering any massive shop resets.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱60</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('50 Million Beli Block', '₱60', 'Advanced level bank compilation tracking heavy assignment loops.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="money cash beli 70m 70 million">
+                        <div class="card-header-info">
+                            <span class="card-tag">Beli Farm</span>
+                            <div class="card-title">70,000,000 Beli</div>
+                            <div class="card-desc">Elite tier savings reserve structure. Avoid shop limits entirely.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱70</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('70 Million Beli Block', '₱70', 'Heavy duty multi-sea farming route ensuring massive wealth generation.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="money cash beli 100m 100 million flat">
+                        <div class="card-header-info">
+                            <span class="card-tag">Beli Farm</span>
+                            <div class="card-title">100,000,000 Beli</div>
+                            <div class="card-desc">Ultimate baseline capital cluster configuration. Max tier backing.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱100</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('100 Million Beli Block', '₱100', 'Massive milestone collection run creating a completely unbothered economy state on the account.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="money cash beli 100m+ million plus upper">
+                        <div class="card-header-info">
+                            <span class="card-tag">Beli Extended Range</span>
+                            <div class="card-title">100,000,000+ Beli</div>
+                            <div class="card-desc">Customized volume threshold parameters configured past the 100M layer.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱125</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('100M+ Extended Beli Run', '₱125', 'Extended range package pushing into the upper reaches of rich account metrics.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="money cash beli 200m+ million plus extreme">
+                        <div class="card-header-info">
+                            <span class="card-tag">Beli Whale Tier</span>
+                            <div class="card-title">200,000,000+ Beli</div>
+                            <div class="card-desc">Extreme multi-million accumulation profiles designed for specialized buyers.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱150</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('200M+ Extreme Whale Run', '₱150', 'Extreme runtime allocation generating massive cash flow metrics.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="money cash beli 250m+ million plus absolute">
+                        <div class="card-header-info">
+                            <span class="card-tag">Beli Absolute Max</span>
+                            <div class="card-title">250,000,000+ Beli</div>
+                            <div class="card-desc">The absolute highest available tier offered inside standard operational boundaries.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱200</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('250M+ Absolute Ceiling Run', '₱200', 'The absolute largest financial harvest loop provided before hitting system safety rules.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="restriction-banner" data-index="money restriction limit no 300m rule warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <h4>CRITICAL CAPITAL LIMITATION</h4>
+                            <p>Orders demanding a cluster value of 300,000,000 (300M+) Beli or higher are strictly **NOT** accepted under any circumstances to preserve framework safety profile parameters.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-panel" id="fragments-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="fragments frag shard 10k">
+                        <div class="card-header-info">
+                            <span class="card-tag">Shard Harvest</span>
+                            <div class="card-title">10,000 Fragments</div>
+                            <div class="card-desc">Essential fragment block used for basic specialized ability updates or re-spec steps.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱20</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('10,000 Fragments', '₱20', 'Basic shard harvest package via precise localized raid execution methods.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fragments frag shard 20k">
+                        <div class="card-header-info">
+                            <span class="card-tag">Shard Harvest</span>
+                            <div class="card-title">20,000 Fragments</div>
+                            <div class="card-desc">Intermediate pooling setup for immediate fruit awakening criteria matching.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱30</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('20,000 Fragments', '₱30', 'Optimized fast raid sequences to securely drop 20k shards straight into character records.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fragments frag shard 40k">
+                        <div class="card-header-info">
+                            <span class="card-tag">Shard Harvest</span>
+                            <div class="card-title">40,000 Fragments</div>
+                            <div class="card-desc">Mid-range package ensuring stable coverage for complex multiple tier upgrades.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱50</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('40,000 Fragments', '₱50', 'Extended raid routing protocol delivering high shard pools quickly.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fragments frag shard 60k">
+                        <div class="card-header-info">
+                            <span class="card-tag">Shard Harvest</span>
+                            <div class="card-title">60,000 Fragments</div>
+                            <div class="card-desc">Advanced scale shard pooling for multi-layered character development profiles.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱80</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('60,000 Fragments', '₱80', 'Advanced tier extraction loops ideal for sweeping re-spec requirements.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fragments frag shard 90k">
+                        <div class="card-header-info">
+                            <span class="card-tag">Shard Harvest</span>
+                            <div class="card-title">90,000 Fragments</div>
+                            <div class="card-desc">Premium compilation collection nearing the high tier resource brackets.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱100</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('90,000 Fragments', '₱100', 'Heavy-weight raid management operations deployed to stack extensive shard volume values.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fragments frag shard 120k">
+                        <div class="card-header-info">
+                            <span class="card-tag">Elite Shards</span>
+                            <div class="card-title">120,000 Fragments</div>
+                            <div class="card-desc">Massive scale buffer profile providing unrestricted spending capacity.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱120</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('120,000 Fragments', '₱120', 'Massive deployment framework processing high volume raid environments flawlessly.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fragments frag shard 150k">
+                        <div class="card-header-info">
+                            <span class="card-tag">Elite Shards</span>
+                            <div class="card-title">150,000 Fragments</div>
+                            <div class="card-desc">Master level collection configuration built for serious collectors.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱130</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('150,000 Fragments', '₱130', 'High tier continuous processing operations securing an immensely deep fragment bank layer.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fragments frag shard 200k">
+                        <div class="card-header-info">
+                            <span class="card-tag">Elite Shards</span>
+                            <div class="card-title">200,000 Fragments</div>
+                            <div class="card-desc">Ultra massive allocation layer built to fulfill extreme profile requirements.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱160</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('200,000 Fragments', '₱160', 'Ultra massive project tracking scaling up account inventory limits to high ranges.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fragments frag shard 300k absolute max">
+                        <div class="card-header-info">
+                            <span class="card-tag">Absolute Shard Cap</span>
+                            <div class="card-title">300,000 Fragments</div>
+                            <div class="card-desc">The absolute apex threshold limit permitted across standard service setups.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱210</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('300,000 Shard Ultimate Peak', '₱210', 'The absolute maximum allowed volume block execution structure. Delivers complete, unchecked freedom over all resource awakening systems in the game.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="restriction-banner" data-index="fragments restriction limit max 300k rule warning cap">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <div>
+                            <h4>SHARD RUN OVERLOAD POLICY</h4>
+                            <p>Fragment operational parameters CANNOT go higher than the absolute 300k boundary mark under any condition.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-panel" id="items-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="items farm choice custom materials bones scraps drops">
+                        <div class="card-header-info">
+                            <span class="card-tag">Custom Farming Hub</span>
+                            <div class="card-title">Item Farming Request</div>
+                            <div class="card-desc">You specify exactly what item, material, bone count, or unlock parameter you need farmed, and I determine the pricing structure based on your task.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">Quote <span>Based</span></div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Custom Item Request Hub', 'Custom Quote', 'Includes specific material stacks, boss drop equipment, bones, accessories, or evolutionary items. Tell me your project requirements via Discord DM and I will assign a fair price.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="items fish ocean harvesting scales progression">
+                        <div class="card-header-info">
+                            <span class="card-tag">Ocean Asset Tracking</span>
+                            <div class="card-title">Fish & Sea Resource Gathering</div>
+                            <div class="card-desc">Specialized targeting loops capturing localized sea life and associated crafting resources.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">Quote <span>Based</span></div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Fish & Sea Gathering', 'Custom Quote', 'Dedicated navigation and deep-sea harvesting routines to capture necessary material prerequisites safely.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-panel" id="swords-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="swords weapon ttk true triple katana legendary">
+                        <div class="card-header-info">
+                            <span class="card-tag">Legendary Weapon Armory</span>
+                            <div class="card-title">True Triple Katana (TTK)</div>
+                            <div class="card-desc">Full collection routing across the map to locate all three legendary katanas.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱150</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('True Triple Katana Unlock', '₱150 Base / ₱110 Discounted', 'Full collection setup handling sword merchants to obtain Shisui, Wando, and Sadadi tracking requirements. Special Discount applied if your character profile already has the required Beli saved up: Price drops down directly to ₱110!')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="swords weapon cdk cursed dual katana mythic puzzle">
+                        <div class="card-header-info">
+                            <span class="card-tag">Mythic Mastery Weapon</span>
+                            <div class="card-title">Cursed Dual Katana (CDK)</div>
+                            <div class="card-desc">Complete complex execution of the Tushita and Yama trials to forge this legendary blade.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱200</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Cursed Dual Katana Acquisition', '₱200', 'Handles full completion of fog trials, torment challenges, scroll tasks, and final mastery configurations to secure the CDK asset.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="swords weapon hallow scythe raid boss drop reaper">
+                        <div class="card-header-info">
+                            <span class="card-tag">Raid Boss Execution Drop</span>
+                            <div class="card-title">Hallow Scythe</div>
+                            <div class="card-desc">Targeted deployment loops focused on downing the Soul Reaper boss efficiently until the weapon drops.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱65</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Hallow Scythe Acquisition', '₱65', 'Continuous automated raid essence generation and Soul Reaper deployment until the Hallow Scythe drop registers in inventory.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="swords weapon anchor shark anchor sea material craft kitsune">
+                        <div class="card-header-info">
+                            <span class="card-tag">Deep Sea Weapon Target</span>
+                            <div class="card-title">Shark Anchor</div>
+                            <div class="card-desc">Full blueprint material parsing, Monster Magnet assembly, and deep sea hunting.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱100</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Shark Anchor Blueprint Run', '₱100 Base / ₱75 Discounted', 'Full extraction run capturing required ocean drops. Special Rule: If your active equipped fruit on the account is a Kitsune Fruit, routing difficulty decreases and the price drops immediately to ₱75!')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="swords items material dragon heart forge">
+                        <div class="card-header-info">
+                            <span class="card-tag">High Value Artifact Extraction</span>
+                            <div class="card-title">Dragon Heart</div>
+                            <div class="card-desc">Targeted unlock routing to harvest the highly coveted Dragon Heart challenge asset.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱100</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Dragon Heart Extraction', '₱100', 'Handles high-tier encounter management loops to secure this unique item unlock criteria.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-panel" id="guns-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="guns weapon ranged soul guitar mythic puzzle">
+                        <div class="card-header-info">
+                            <span class="card-tag">Mythic Gun Blueprint</span>
+                            <div class="card-title">Soul Guitar</div>
+                            <div class="card-desc">Complete management of the complex Haunted Castle underworld step-puzzles and materials.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱150</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Soul Guitar Quest System', '₱150', 'Fulfills bone counts, ectoplasm reserves, Dark Fragment acquisition, and underworld light puzzle configurations to assemble this ultimate mythic weapon.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="guns weapon ranged dragon storm raid boss encounter">
+                        <div class="card-header-info">
+                            <span class="card-tag">High Impact Firepower</span>
+                            <div class="card-title">Dragon Storm</div>
+                            <div class="card-desc">High speed localized boss capture focus loops engineered to claim the gun asset drop.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱150</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Dragon Storm Unlock Run', '₱150', 'Precise farming schedules targeting designated boss respawn frames until the item drop registers.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-panel" id="fighting-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="fighting style martial art god human godhuman ultimate">
+                        <div class="card-header-info">
+                            <span class="card-tag">Apex Combat Style</span>
+                            <div class="card-title">God Human</div>
+                            <div class="card-desc">The absolute peak of combat utility. Full unlock for all prerequisite components.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱200</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('God Human Mastery Unlock', '₱200', 'Handles comprehensive gathering of prerequisite fighting styles (Superhuman, Death Step, Sharkman, Electric Claw) up to 400+ mastery, material stacks, and gold allocations.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fighting style martial art dragon talon claw">
+                        <div class="card-header-info">
+                            <span class="card-tag">High Tier Melee</span>
+                            <div class="card-title">Dragon Talon</div>
+                            <div class="card-desc">Unlocks the destructive draconic fighting art from Uzoth at the Haunted Castle.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱100</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Dragon Talon Fighting Style', '₱100', 'Requires Dragon Breath at 400+ Mastery. Covers Fire Essence accumulation loops via Random Surprise rolls until unlocked.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fighting style martial art electric claw swift">
+                        <div class="card-header-info">
+                            <span class="card-tag">Agility Combat Build</span>
+                            <div class="card-title">Electric Claw</div>
+                            <div class="card-desc">Unlocks the high-speed electric traversal martial arts configuration.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱90</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Electric Claw Style Unlock', '₱90', 'Requires Electric style at 400+ Mastery. Fulfills the 30-second mansion dash quest parameters perfectly.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fighting style martial art superhuman classic">
+                        <div class="card-header-info">
+                            <span class="card-tag">Core Progression Style</span>
+                            <div class="card-title">Superhuman</div>
+                            <div class="card-desc">Unlocks the foundational end-game combo martial art via the Snow Mountain merchant.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱120</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Superhuman Style Unlock', '₱120', 'Requires Dragon Breath, Electric, Dark Step, and Water Kung Fu all leveled up to 300+ Mastery metrics.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fighting style martial art sharkman karate fishman">
+                        <div class="card-header-info">
+                            <span class="card-tag">Ocean Combat Build</span>
+                            <div class="card-title">Sharkman Karate</div>
+                            <div class="card-desc">Unlocks the massive hit-box water kung fu evolutionary martial art.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱90</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Sharkman Karate Unlock', '₱90', 'Handles Tide Keeper boss tracking loops to guarantee the Water Key drops, unlocking access effortlessly.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="fighting style martial art death step fire kicker">
+                        <div class="card-header-info">
+                            <span class="card-tag">High Burst Dark Step</span>
+                            <div class="card-title">Death Step</div>
+                            <div class="card-desc">Evolutionary upgrades turning low tier kicks into blazing fire combo strings.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱90</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Death Step Style Unlock', '₱90', 'Requires Dark Step style at 400+ Mastery. Safely farms Ice Castle parameters to obtain the Library Key drop.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-panel" id="race-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="race v3 tier shark mink human angel ghoul draco evolution">
+                        <div class="card-header-info">
+                            <span class="card-tag">Evolutionary Tier 3</span>
+                            <div class="card-title">Race V3 Evolution Pack</div>
+                            <div class="card-desc">Handles customized NPC quest strings specific to your race criteria to unlock V3 abilities.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱30 <span style="font-size:0.75rem;">/ Flat Rate</span></div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Race V3 Comprehensive Unlock', '₱30 Each', 'Applies equally across all standard active archetypes:<br>• Shark V3<br>• Mink V3<br>• Human V3<br>• Angel V3<br>• Ghoul V3<br>• Draco V3')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="race v4 awakening shark mink human angel ghoul standard">
+                        <div class="card-header-info">
+                            <span class="card-tag">Awakening Tier 4</span>
+                            <div class="card-title">Standard Race V4 Awakening</div>
+                            <div class="card-desc">Full coordination of Mirage Island mechanics, gear parsing, and faction trials.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱100 <span style="font-size:0.75rem;">/ Each</span></div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Standard Race V4 Evolution Pack', '₱100 Each', 'Applies directly to **Shark V4, Mink V4, Human V4, Angel V4, and Ghoul V4**. Covers temple navigation and basic puzzle trial clears.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="race v4 awakening draco premium mythic dragon">
+                        <div class="card-header-info">
+                            <span class="card-tag">Premium Awakening Tier 4</span>
+                            <div class="card-title">Draco V4 Awakening</div>
+                            <div class="card-desc">Highly specialized elite routing handling the complex evolutionary parameters of the Draco line.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱179</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Draco V4 Elite Awakening', '₱179', 'Advanced premium routing layout tailored specifically for the intensive requirements of the Draco lineage evolution.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="race trials individual draco trial run single">
+                        <div class="card-header-info">
+                            <span class="card-tag">Per-Trial Basis</span>
+                            <div class="card-title">Draco Trial Runs</div>
+                            <div class="card-desc">Isolated single-run trial processing specifically for accounts looking to push Draco links step-by-step.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱40 <span style="font-size:0.75rem;">/ Trial</span></div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Draco Individual Trial Run', '₱40 per Trial', 'Single trial run management ensuring success parameters are met within the Temple of Time structures for Draco profiles.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="race trials individual shark ghoul mink human angel standard run single">
+                        <div class="card-header-info">
+                            <span class="card-tag">Per-Trial Basis</span>
+                            <div class="card-title">Standard Trial Runs</div>
+                            <div class="card-desc">Isolated single-run trial configurations handling core lineages. Fast execution.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱15 <span style="font-size:0.75rem;">/ Trial</span></div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Standard Individual Trial Run', '₱15 per Trial', 'Applies to **Shark through Ghoul** trial variants. Highly affordable standalone tier matching for incremental character building.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-panel" id="sea-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="sea events raid boss leviathan frozen outpost heart">
+                        <div class="card-header-info">
+                            <span class="card-tag">Raid Fleet Admiral</span>
+                            <div class="card-title">Leviathan Hunting Run</div>
+                            <div class="card-desc">Organized navigation across Danger Level 6 waters to intercept and destroy the Leviathan.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱175</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Leviathan Raid Hunt', '₱175', 'Includes frozen outpost tracking, spy bribes, map navigation, and full engagement sequences to harvest scales or core drops.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="sea events terror shark baseline entry monster">
+                        <div class="card-header-info">
+                            <span class="card-tag">Ocean Menace Hunting</span>
+                            <div class="card-title">Terror Shark Clear</div>
+                            <div class="card-desc">Targeted deployment to dispatch standard standalone Terror Shark spawns roaming the deep.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱50</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Terror Shark Baseline Hunt', '₱50', 'Quick response deployment handling individual Terror Shark encounter threat management successfully.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="sea events terror shark upper tier 10 high level massive">
+                        <div class="card-header-info">
+                            <span class="card-tag">Elite Ocean Menace</span>
+                            <div class="card-title">Terror Shark (Tier 10+)</div>
+                            <div class="card-desc">Extended deployment schedules designed to handle higher difficulty values or sustained kill metrics.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱100</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('Terror Shark Elite Volume Run', '₱100', 'Deploys continuous deep sea survival loops to hunt down higher-tier variants or multiple successive boss entities.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-panel" id="mastery-tab">
+                <div class="cards-grid-layout">
+                    <div class="service-card" data-index="mastery rank skill level 400 breakpoint weapon fruit">
+                        <div class="card-header-info">
+                            <span class="card-tag">Skill Breakpoint Unlock</span>
+                            <div class="card-title">400 Mastery Points</div>
+                            <div class="card-desc">Rapid leveling of any designated sword, gun, fighting style, or devil fruit up to 400.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱75</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('400 Mastery Allocation Pack', '₱75', 'Unlocks key specialized movement abilities on your equipment items by driving point accumulation curves upward quickly.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                    <div class="service-card" data-index="mastery rank skill level 600 absolute max weapon fruit">
+                        <div class="card-header-info">
+                            <span class="card-tag">Apex Mastery Ceiling</span>
+                            <div class="card-title">600 Mastery Points</div>
+                            <div class="card-desc">Maxes out your choice of item entirely, unlocking absolute potential and maximum scaling stats.</div>
+                        </div>
+                        <div class="card-action-bar">
+                            <div class="card-price-label">₱125</div>
+                            <button class="btn-view-info" onclick="triggerInfoModal('600 Absolute Max Mastery Pack', '₱125', 'The complete mastery grind loop. Pushes weapon, fruit, or asset points all the way to the maximum 600 ceiling mark for peak damage optimization.')"><i class="fa-solid fa-eye"></i> View Info</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="globalDetailsModal">
+        <div class="info-modal-wrapper">
+            <button class="btn-close-modal" id="modalCloseTrigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3 id="modalTitleDisplay">Service Details</h3>
+            </div>
+            <div class="modal-body">
+                <div class="modal-field">
+                    <label>Assigned Pricing Profile</label>
+                    <div class="highlight-price" id="modalPriceDisplay">₱00.00</div>
+                </div>
+                <div class="modal-field">
+                    <label>Operational Scope Summary</label>
+                    <p id="modalDescriptionDisplay">Detailed informational text profile description placeholder segment detailing full scope criteria rules.</p>
+                </div>
+                <div class="modal-cta-box">
+                    <p>Secure this package immediately by messaging me directly on Discord:</p>
+                    <a href="https://discord.com" target="_blank" class="discord-btn-link"><i class="fa-brands fa-discord"></i> DM Handle: @_.elyx</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-overlay-blur" id="mobileDrawerBackdrop"></div>
+    <button class="mobile-nav-trigger" id="mobileNavToggler">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <script>
+        // Core Interactive Architecture Nodes
+        const tabTriggers = document.querySelectorAll('.nav-tab-btn');
+        const contentPanels = document.querySelectorAll('.service-panel');
+        const searchInput = document.getElementById('searchFilter');
+        const allIndexableCards = document.querySelectorAll('.service-card, .restriction-banner');
+        const emptySearchNotice = document.getElementById('emptySearchNotice');
+        const navigationDeck = document.getElementById('navigationDeck');
+        
+        // Modal Structural Element References
+        const detailsModal = document.getElementById('globalDetailsModal');
+        const modalCloseBtn = document.getElementById('modalCloseTrigger');
+        const mTitle = document.getElementById('modalTitleDisplay');
+        const mPrice = document.getElementById('modalPriceDisplay');
+        const mDesc = document.getElementById('modalDescriptionDisplay');
+
+        // Responsive Drawer Handle Nodes
+        const mobileNavToggler = document.getElementById('mobileNavToggler');
+        const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+
+        /* -------------------------------------------------------------
+         * Tab Switcher Engine (With Fluid Reset & Slide Parameters)
+         * ------------------------------------------------------------- */
+        tabTriggers.forEach(button => {
+            button.addEventListener('click', () => {
+                // Terminate any operational query content filtering to keep views standard
+                if(searchInput.value.trim() !== "") {
+                    searchInput.value = "";
+                    restoreDataState();
+                }
+
+                // Strip current state flags from structural layout elements
+                tabTriggers.forEach(btn => btn.classList.remove('active'));
+                contentPanels.forEach(panel => {
+                    panel.classList.remove('active');
+                    panel.style.display = 'none';
+                });
+
+                // Establish operational focus on target parameters
+                button.classList.add('active');
+                const designator = button.getAttribute('data-panel');
+                const targetViewNode = document.getElementById(designator);
+                
+                targetViewNode.style.display = 'block';
+                setTimeout(() => {
+                    targetViewNode.classList.add('active');
+                }, 20);
+
+                // Auto collapse responsive panels during interaction steps
+                terminateMobileDrawer();
+            });
+        });
+
+        /* -------------------------------------------------------------
+         * Live Instant Text-Search Index Filter Pipeline
+         * ------------------------------------------------------------- */
+        searchInput.addEventListener('input', (event) => {
+            const structuralQuery = event.target.value.toLowerCase().trim();
+
+            if (structuralQuery === "") {
+                restoreDataState();
+                return;
+            }
+
+            // Temporarily reveal all underlying segment frameworks to search cross-category
+            contentPanels.forEach(panel => {
+                panel.style.display = 'block';
+                panel.classList.add('active');
+            });
+
+            // Isolate side navigation panel away during comprehensive raw search indexing
+            navigationDeck.style.visibility = 'hidden';
+            if(window.innerWidth > 1024) {
+                document.querySelector('.workspace-grid').style.gridTemplateColumns = '1fr';
+            }
+
+            let computedMatchValue = 0;
+
+            allIndexableCards.forEach(card => {
+                const queryContext = card.getAttribute('data-index').toLowerCase();
+                if (queryContext.includes(structuralQuery)) {
+                    card.style.display = 'flex';
+                    computedMatchValue++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Adjust fallback visibility based on search results
+            emptySearchNotice.style.display = (computedMatchValue === 0) ? 'block' : 'none';
+        });
+
+        function restoreDataState() {
+            emptySearchNotice.style.display = 'none';
+            
+            if(window.innerWidth > 1024) {
+                document.querySelector('.workspace-grid').style.gridTemplateColumns = '320px 1fr';
+            }
+            navigationDeck.style.visibility = 'visible';
+
+            // Safely return presentation views to current active nav specifications
+            const activeSubTarget = document.querySelector('.nav-tab-btn.active').getAttribute('data-panel');
+            
+            contentPanels.forEach(panel => {
+                if(panel.getAttribute('id') === activeSubTarget) {
+                    panel.style.display = 'block';
+                    panel.classList.add('active');
+                } else {
+                    panel.classList.remove('active');
+                    panel.style.display = 'none';
+                }
+            });
+
+            allIndexableCards.forEach(card => {
+                card.style.display = 'flex';
+            });
+        }
+
+        /* -------------------------------------------------------------
+         * Modal Action System Controllers
+         * ------------------------------------------------------------- */
+        function triggerInfoModal(title, price, description) {
+            mTitle.textContent = title;
+            mPrice.innerHTML = price;
+            mDesc.innerHTML = description;
+            detailsModal.classList.add('active');
+        }
+
+        function shutdownActiveModal() {
+            detailsModal.classList.remove('active');
+        }
+
+        modalCloseBtn.addEventListener('click', shutdownActiveModal);
+        detailsModal.addEventListener('click', (e) => {
+            if(e.target === detailsModal) shutdownActiveModal();
+        });
+
+        /* -------------------------------------------------------------
+         * Responsive Floating Drawer Panels Controllers
+         * ------------------------------------------------------------- */
+        function initializeMobileDrawer() {
+            navigationDeck.classList.add('open');
+            mobileDrawerBackdrop.classList.add('show');
+            mobileNavToggler.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        }
+
+        function terminateMobileDrawer() {
+            navigationDeck.classList.remove('open');
+            mobileDrawerBackdrop.classList.remove('show');
+            mobileNavToggler.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        }
+
+        mobileNavToggler.addEventListener('click', () => {
+            if(navigationDeck.classList.contains('open')) {
+                terminateMobileDrawer();
+            } else {
+                initializeMobileDrawer();
+            }
+        });
+
+        mobileDrawerBackdrop.addEventListener('click', terminateMobileDrawer);
+
+        // Track dimensional scaling to preserve visibility rules smoothly
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024) {
+                terminateMobileDrawer();
+                if(searchInput.value.trim() === "") {
+                    document.querySelector('.workspace-grid').style.gridTemplateColumns = '320px 1fr';
+                } else {
+                    document.querySelector('.workspace-grid').style.gridTemplateColumns = '1fr';
+                }
+                navigationDeck.style.visibility = 'visible';
+            } else {
+                navigationDeck.style.visibility = 'visible';
+                document.querySelector('.workspace-grid').style.gridTemplateColumns = '1fr';
+            }
+        });
+    </script>
+</body>
+</html>
